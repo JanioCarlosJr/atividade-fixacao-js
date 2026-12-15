@@ -98,6 +98,13 @@ function classificarNota(nota, corte = 7){
   }
 }
 
+const titulos = jogosIniciais.filter(jogosIniciais => jogosIniciais.horas > 20).map(jogosIniciais => jogosIniciais.titulo.toUpperCase())
+
+console.log(titulos)
+
+
+
+
 
 
 
