@@ -114,6 +114,14 @@ function buscarEstudio(lista, tituloBuscado) {
 }
 console.log(buscarEstudio(jogosIniciais, "Hades"))
 
+function registrarSessao(jogo, horasExtras) {
+  const novasHoras = {...jogosIniciais.find(a => a.titulo === jogo)}
+  novasHoras.horas = novasHoras.horas + horasExtras
+  return novasHoras.horas
+}
+console.log(registrarSessao("Hollow Knight", 3))
+console.log(jogosIniciais[0].horas)
+
 
 
 /* ==========================================================================
