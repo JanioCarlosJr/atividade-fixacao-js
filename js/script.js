@@ -122,6 +122,14 @@ function registrarSessao(jogo, horasExtras) {
 console.log(registrarSessao("Hollow Knight", 3))
 console.log(jogosIniciais[0].horas)
 
+function calcularMediaNotas(...notas) {
+  const somaNotas = notas.reduce((acc, item) => {return acc + item}, 0)
+  return somaNotas / notas.length  
+}
+console.log(calcularMediaNotas(9.5, 8.0, 7.5, 10))
+
+
+
 
 
 /* ==========================================================================
