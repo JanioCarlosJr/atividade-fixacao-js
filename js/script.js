@@ -128,9 +128,12 @@ function calcularMediaNotas(...notas) {
 }
 console.log(calcularMediaNotas(9.5, 8.0, 7.5, 10))
 
-
-
-
+function simularBackupNuvem(quantidade) {
+  console.log("1. Iniciando backup na nuvem...")
+  setTimeout(() => {console.log(`2. Backup de ${[quantidade]} jogos concluído com sucesso!`); 2000})
+  console.log("3. Interface liberada enquanto o backup roda em segundo plano.")
+}
+simularBackupNuvem(jogosIniciais.length)
 
 /* ==========================================================================
    PARTE B • DOM, EVENTOS, FORMULÁRIOS & LOCALSTORAGE (INTERFACE GAMEVAULT)
