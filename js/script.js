@@ -33,7 +33,7 @@ const jogosIniciais = [
     horas: 5,
     nota: 5.4,
     detalhes: { estudio: null, ano: 2023 }
-  }
+  },
 ];
 
 
@@ -88,10 +88,10 @@ const jogosIniciais = [
 
 // Escreva a resolução da Parte A abaixo:
 
-function classificarNota(nota, corte = 7){
-  if (nota >= 9){
+function classificarNota(nota, corte = 7) {
+  if (nota >= 9) {
     return "Obra-Prima"
-  } else if(nota >=corte) {
+  } else if (nota >= corte) {
     return "Recomendado"
   } else {
     return "Abaixo da média"
@@ -102,6 +102,11 @@ const titulos = jogosIniciais.filter(jogosIniciais => jogosIniciais.horas > 20).
 
 console.log(titulos)
 
+const calcularTotalHoras = lista => lista.map(lista => lista.horas).reduce((acc, item) => {return acc + item}, 0)
+
+const totalHoras = calcularTotalHoras(jogosIniciais)
+
+console.log(totalHoras)
 
 
 
