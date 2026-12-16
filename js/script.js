@@ -108,11 +108,10 @@ const totalHoras = calcularTotalHoras(jogosIniciais)
 
 console.log(totalHoras)
 
-function buscarEstudio(lista, tituloBuscado){
-  let resultadoBusca = lista => lista.filter(lista => lista.titulo).find(a => a == tituloBuscado) 
-       
+function buscarEstudio(lista, tituloBuscado) {
+  const busca = lista.find(a => a.titulo === tituloBuscado)
+  return busca?.detalhes?.estudio ?? "Estúdio não informado"
 }
-
 console.log(buscarEstudio(jogosIniciais, "Hades"))
 
 
