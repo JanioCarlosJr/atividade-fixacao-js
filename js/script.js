@@ -102,7 +102,7 @@ const titulos = jogosIniciais.filter(jogosIniciais => jogosIniciais.horas > 20).
 
 console.log(titulos)
 
-const calcularTotalHoras = lista => lista.map(lista => lista.horas).reduce((acc, item) => {return acc + item}, 0)
+const calcularTotalHoras = lista => lista.map(lista => lista.horas).reduce((acc, item) => { return acc + item }, 0)
 
 const totalHoras = calcularTotalHoras(jogosIniciais)
 
@@ -115,7 +115,7 @@ function buscarEstudio(lista, tituloBuscado) {
 console.log(buscarEstudio(jogosIniciais, "Hades"))
 
 function registrarSessao(jogo, horasExtras) {
-  const novasHoras = {...jogosIniciais.find(a => a.titulo === jogo)}
+  const novasHoras = { ...jogosIniciais.find(a => a.titulo === jogo) }
   novasHoras.horas = novasHoras.horas + horasExtras
   return novasHoras.horas
 }
@@ -123,14 +123,14 @@ console.log(registrarSessao("Hollow Knight", 3))
 console.log(jogosIniciais[0].horas)
 
 function calcularMediaNotas(...notas) {
-  const somaNotas = notas.reduce((acc, item) => {return acc + item}, 0)
-  return somaNotas / notas.length  
+  const somaNotas = notas.reduce((acc, item) => { return acc + item }, 0)
+  return somaNotas / notas.length
 }
 console.log(calcularMediaNotas(9.5, 8.0, 7.5, 10))
 
 function simularBackupNuvem(quantidade) {
   console.log("1. Iniciando backup na nuvem...")
-  setTimeout(() => {console.log(`2. Backup de ${[quantidade]} jogos concluído com sucesso!`); 2000})
+  setTimeout(() => { console.log(`2. Backup de ${[quantidade]} jogos concluído com sucesso!`); 2000 })
   console.log("3. Interface liberada enquanto o backup roda em segundo plano.")
 }
 simularBackupNuvem(jogosIniciais.length)
@@ -173,5 +173,15 @@ simularBackupNuvem(jogosIniciais.length)
    ========================================================================== */
 
 // Escreva a resolução da Parte B abaixo:
+
+ const listaGameVault = localStorage.getItem('gamevault_jogos');
+ const listaRealGame = JSON.parse(listaGameVault) || [...jogosIniciais];
+
+ function renderizarBiblioteca(lista) {
+  const listaJogos = document.querySelector('#lista-jogos');
+  listaJogos = listaJogos.forEach((jogo, index) => {listaJogos.innerHTML = <li class="jogo-item"></li>})  
+ }
+
+ renderizarBiblioteca(jogosIniciais)
 
 
