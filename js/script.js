@@ -179,9 +179,8 @@ simularBackupNuvem(jogosIniciais.length)
 
  function renderizarBiblioteca(lista) {
   const listaJogos = document.querySelector('#lista-jogos');
-  listaJogos = listaJogos.forEach((jogo, index) => {listaJogos.innerHTML = <li class="jogo-item"></li>})  
+  lista.forEach((jogo) => {listaJogos.innerHTML = '<li class="jogo-item"></li>'})  
  }
-
  renderizarBiblioteca(jogosIniciais)
 
 
